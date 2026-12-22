@@ -198,8 +198,8 @@ export function BayScene({
   return (
     <div className="webgl-stage" aria-hidden="true">
       <Canvas
-        shadows
-        dpr={[1, 2]}
+        shadows="percentage"
+        dpr={[1, 1.5]}
         camera={{ fov: 44, near: 0.1, far: 180, position: [3.0, 1.85, 31.2] }}
         gl={{
           antialias: true,
@@ -218,8 +218,8 @@ export function BayScene({
           intensity={2.25}
           color="#fff7ea"
           castShadow
-          shadow-mapSize-width={2048}
-          shadow-mapSize-height={2048}
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
           shadow-bias={-0.0004}
           shadow-camera-near={1}
           shadow-camera-far={95}
@@ -231,7 +231,7 @@ export function BayScene({
         <directionalLight position={[-14, 10, -14]} intensity={0.62} color="#dbeafe" />
 
         {/* High-Contrast Studio / Skylight Reflections */}
-        <Environment resolution={512}>
+        <Environment resolution={256} frames={1}>
           <group rotation={[-Math.PI / 3, 0, 1]}>
             <Lightformer form="rect" intensity={3.2} color="#ffffff" position={[0, 10, -4]} scale={[16, 4, 1]} />
             <Lightformer form="rect" intensity={1.8} color="#fef3c7" position={[10, 5, 4]} scale={[10, 3, 1]} />
@@ -289,23 +289,41 @@ export function BayScene({
             scale={48}
             blur={2.1}
             far={12}
+            resolution={256}
+            frames={1}
             color="#15171a"
           />
         )}
 
-        {/* Screen-Space Ambient Occlusion + Subtle Specular Bloom */}
-        <EffectComposer multisampling={4}>
-          <N8AO
-            aoRadius={0.8}
-            intensity={blueprintMode ? 0.5 : 1.7}
-            distanceFalloff={1.1}
-          />
-          <Bloom
-            intensity={blueprintMode ? 0.55 : 0.22}
-            luminanceThreshold={blueprintMode ? 0.45 : 1.08}
-            mipmapBlur
-          />
-        </EffectComposer>
+        {/* Lightweight Post-Processing: half-res N8AO, multisampling off, Bloom only in CAD View */}
+        {blueprintMode ? (
+          <EffectComposer multisampling={0}>
+            <N8AO
+              halfRes
+              aoSamples={8}
+              denoiseSamples={4}
+              aoRadius={0.8}
+              intensity={0.5}
+              distanceFalloff={1.1}
+            />
+            <Bloom
+              intensity={0.55}
+              luminanceThreshold={0.45}
+              mipmapBlur
+            />
+          </EffectComposer>
+        ) : (
+          <EffectComposer multisampling={0}>
+            <N8AO
+              halfRes
+              aoSamples={8}
+              denoiseSamples={4}
+              aoRadius={0.8}
+              intensity={1.5}
+              distanceFalloff={1.1}
+            />
+          </EffectComposer>
+        )}
 
         <BayCameraRig scrollRef={scrollRef} waypoints={waypoints} />
       </Canvas>

@@ -3,8 +3,8 @@
   --bg-paper: #f4f1ea;
   --bg-dark-steel: #141619;
   --ink: #111316;
-  --ink-muted: rgba(17, 19, 22, 0.8);
-  --ink-subtle: rgba(17, 19, 22, 0.56);
+  --ink-muted: rgba(17, 19, 22, 0.94);
+  --ink-subtle: rgba(17, 19, 22, 0.82);
   --maroon: #6e142c;
   --maroon-deep: #4c0b1c;
   --yellow: #e59b12;
@@ -521,12 +521,12 @@ button {
 }
 
 .eyebrow {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--maroon);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
   display: block;
 }
 
@@ -622,8 +622,9 @@ button {
 }
 
 .meta-item-label {
-  font-size: 0.7rem;
-  color: var(--ink-subtle);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
   margin-bottom: 0.18rem;
 }
 
@@ -666,14 +667,16 @@ button {
 
 .pillar-title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.18rem;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--ink);
   margin: 0;
 }
 
 .pillar-idx {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--maroon);
 }
@@ -873,13 +876,13 @@ button {
 
 .accordion-body {
   padding: 0 0 0.85rem 1.9rem;
-  font-size: 0.85rem;
-  line-height: 1.52;
+  font-size: 0.92rem;
+  line-height: 1.54;
   color: var(--ink-muted);
 }
 
 .product-code {
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   color: var(--maroon);
   font-weight: 600;
@@ -903,8 +906,9 @@ button {
 }
 
 .partner-origin {
-  font-size: 0.72rem;
-  color: var(--ink-subtle);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
   margin-left: 0.6rem;
 }
 
@@ -928,22 +932,23 @@ button {
 .service-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   color: var(--maroon);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .service-title {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1.08rem;
   font-weight: 600;
   letter-spacing: -0.015em;
+  color: var(--ink);
   margin: 0.25rem 0 0.3rem;
 }
 
 .service-desc {
-  font-size: 0.82rem;
-  line-height: 1.48;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--ink-muted);
   margin: 0;
   font-weight: 450;
@@ -1250,11 +1255,11 @@ button {
 }
 
 .footer-heading {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(236, 233, 226, 0.46);
+  color: rgba(236, 233, 226, 0.92);
   margin-bottom: 1rem;
 }
 
@@ -1266,7 +1271,7 @@ button {
   flex-direction: column;
   gap: 0.5rem;
   font-size: 0.85rem;
-  color: rgba(236, 233, 226, 0.82);
+  color: rgba(236, 233, 226, 0.94);
 }
 
 .footer-links button:hover,
@@ -1282,7 +1287,7 @@ button {
   gap: 1rem;
   padding-top: 1.5rem;
   font-size: 0.74rem;
-  color: rgba(236, 233, 226, 0.52);
+  color: rgba(236, 233, 226, 0.82);
 }
 
 /* Full-Viewport Editorial Overlay (Replaces Boxy Right-Side Drawers) */
@@ -1294,6 +1299,8 @@ button {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem);
 }
 
@@ -1541,11 +1548,11 @@ body.is-blueprint .pillar-list li,
 body.is-blueprint .service-desc,
 body.is-blueprint .accordion-body,
 body.is-blueprint .telemetry-bar {
-  color: #94a3b8;
+  color: #cbd5e1;
 }
 
 body.is-blueprint .product-typo-btn {
-  color: rgba(148, 163, 184, 0.65);
+  color: rgba(226, 232, 240, 0.88);
 }
 
 @media (max-width: 1120px) {

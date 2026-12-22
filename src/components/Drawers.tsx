@@ -59,12 +59,12 @@ export function EnquiryDrawer({
   };
 
   return (
-    <div className="drawer-backdrop" onClick={onClose}>
+    <div className="drawer-backdrop" data-lenis-prevent onClick={onClose}>
       <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <div>
-            <span className="eyebrow" style={{ marginBottom: '0.35rem' }}>
-              Engineering Quotation Desk
+            <span className="eyebrow" style={{ marginBottom: '0.45rem' }}>
+              Request a Quote
             </span>
             <h3 className="display-h2" style={{ margin: 0 }}>
               Enquire With Capital Cranes®
@@ -92,7 +92,7 @@ export function EnquiryDrawer({
                 }}
               >
                 <span className="eyebrow" style={{ marginBottom: 0 }}>
-                  Bay Load &amp; Span Recommender
+                  Bay &amp; Load Configurator
                 </span>
                 <span className="product-code">{recommendedDuty}</span>
               </div>
@@ -335,7 +335,7 @@ export function CatalogueDrawer({
   if (!catalogue) return null;
 
   return (
-    <div className="drawer-backdrop" onClick={onClose}>
+    <div className="drawer-backdrop" data-lenis-prevent onClick={onClose}>
       <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <div>
@@ -439,12 +439,12 @@ export function CareersBlogsDrawer({
   if (!tab) return null;
 
   return (
-    <div className="drawer-backdrop" onClick={onClose}>
+    <div className="drawer-backdrop" data-lenis-prevent onClick={onClose}>
       <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <div>
-            <span className="eyebrow" style={{ marginBottom: '0.35rem' }}>
-              Capital Cranes® People &amp; Knowledge
+            <span className="eyebrow" style={{ marginBottom: '0.45rem' }}>
+              Careers &amp; Insights
             </span>
             <div className="tabs-bar">
               <button
@@ -662,12 +662,12 @@ export function InstallationGalleryDrawer({
   if (!open) return null;
 
   return (
-    <div className="drawer-backdrop" onClick={onClose}>
+    <div className="drawer-backdrop" data-lenis-prevent onClick={onClose}>
       <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-header">
           <div>
-            <span className="eyebrow" style={{ marginBottom: '0.35rem' }}>
-              Factory &amp; Field Installations
+            <span className="eyebrow" style={{ marginBottom: '0.45rem' }}>
+              Installation Gallery
             </span>
             <h3 className="display-h2" style={{ margin: 0 }}>
               Real Capital Cranes® Projects

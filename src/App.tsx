@@ -130,6 +130,27 @@ export function App() {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [galleryFeatured, setGalleryFeatured] = useState<{ src?: string; title?: string }>({});
 
+  const anyOverlayOpen = Boolean(enquiryOpen || activeCatalogue || careersBlogsTab || galleryOpen);
+
+  // Lock background Lenis & page scroll whenever any full-viewport overlay (Gallery, Enquire, etc.) is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (anyOverlayOpen) {
+      lenis?.stop();
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenis?.start();
+    }
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenis?.start();
+    };
+  }, [anyOverlayOpen]);
+
   const closeAllOverlays = useCallback(() => {
     setEnquiryOpen(false);
     setActiveCatalogue(null);
@@ -440,7 +461,7 @@ export function App() {
           <div className="mist-band interactive-panel js-reveal">
             <div className="about-layout">
               <div>
-                <span className="eyebrow">02 · About Us</span>
+                <span className="eyebrow">02 · About Capital Cranes®</span>
                 <h2 className="display-h2">Welcome To Capital Cranes®</h2>
                 <p className="lead-copy" style={{ marginBottom: '0.85rem' }}>
                   {COMPANY_INFO.aboutIntro}
@@ -503,8 +524,8 @@ export function App() {
         <section id="products" className="story-section story-section--tall">
           <div className="products-layout">
             <div className="mist-left interactive-panel js-reveal">
-              <span className="eyebrow" style={{ marginBottom: '0.35rem' }}>
-                03 · Equipment Stage
+              <span className="eyebrow" style={{ marginBottom: '0.45rem' }}>
+                03 · Product Showcase
               </span>
               <h2 className="display-h2" style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.5rem)', marginBottom: 0 }}>
                 Crane &amp; Hoist Systems
@@ -604,7 +625,7 @@ export function App() {
             <div />
 
             <div className="mist-right interactive-panel js-reveal">
-              <span className="eyebrow">04 · Exploded Hoist Assembly</span>
+              <span className="eyebrow">04 · Engineering Breakdown</span>
               <h2 className="display-h2">Why Choose Capital Cranes®</h2>
               <p className="lead-copy" style={{ fontSize: '0.88rem' }}>
                 Hover or select a hoist sub-assembly to inspect it live on the 3D test rig:
@@ -709,7 +730,7 @@ export function App() {
         <section id="services" className="story-section story-section--tall">
           <div className="mist-band interactive-panel js-reveal">
             <div style={{ maxWidth: 620 }}>
-              <span className="eyebrow">05 · Tandem Lift Synchronization &amp; Lifecycle Care</span>
+              <span className="eyebrow">05 · Services &amp; Lifecycle Support</span>
               <h2 className="display-h2">Engineering Services &amp; 24/7 Support</h2>
               <p className="lead-copy" style={{ fontSize: '0.92rem' }}>
                 Synchronized multi-crane tandem lifts, 24/7 emergency breakdown assistance, Annual
@@ -757,7 +778,7 @@ export function App() {
               }}
             >
               <div>
-                <span className="eyebrow">06 · Our Global Presence &amp; Customers</span>
+                <span className="eyebrow">06 · Global Reach &amp; Clients</span>
                 <h2 className="display-h2" style={{ marginBottom: '0.35rem' }}>
                   Engineered in Chennai. Trusted Across 9 Nations.
                 </h2>
@@ -880,7 +901,7 @@ export function App() {
           </div>
 
           <div id="catalogues" className="js-reveal" style={{ marginTop: '3.5rem', paddingTop: '2.5rem', borderTop: '1px solid var(--line-strong)' }}>
-            <span className="eyebrow">Technical Documentation</span>
+            <span className="eyebrow">Downloads &amp; Specifications</span>
             <h3 className="display-h2" style={{ fontSize: '1.75rem', marginBottom: 0 }}>
               Engineering Catalogues
             </h3>
@@ -958,7 +979,7 @@ export function App() {
             }}
           >
             <div>
-              <span className="eyebrow">Direct Engineering &amp; Sales Desk · {COMPANY_INFO.hours}</span>
+              <span className="eyebrow">Engineering &amp; Sales Desk · {COMPANY_INFO.hours}</span>
               <h3 className="display-h2" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>
                 Ready to Engineer Your Next Lifting Bay?
               </h3>
@@ -1007,10 +1028,10 @@ export function App() {
               alt="Capital Cranes®"
               style={{ height: 28, width: 'auto', display: 'block', marginBottom: '0.85rem' }}
             />
-            <p style={{ margin: '0 0 0.85rem', fontSize: '0.86rem', lineHeight: 1.55, color: 'rgba(236,233,226,0.68)', maxWidth: '34ch' }}>
+            <p style={{ margin: '0 0 0.85rem', fontSize: '0.86rem', lineHeight: 1.55, color: 'rgba(236,233,226,0.92)', maxWidth: '34ch' }}>
               {COMPANY_INFO.legalName} — {COMPANY_INFO.certification}. {COMPANY_INFO.tagline}.
             </p>
-            <div style={{ fontSize: '0.74rem', color: 'rgba(236,233,226,0.5)' }}>
+            <div style={{ fontSize: '0.74rem', color: 'rgba(236,233,226,0.84)' }}>
               Authorized Partners: KITO · eepos · Gunnebo
             </div>
           </div>
