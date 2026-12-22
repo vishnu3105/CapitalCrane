@@ -1,4 +1,4 @@
-# Capital Cranes® — 3D Scroll Storytelling Website
+# Capital Cranes® 
 
 An interactive 3D scroll-driven portfolio and showcase website for **Capital Cranes®**, built with React, TypeScript, Vite, Three.js (`@react-three/fiber` & `@react-three/drei`), GSAP ScrollTrigger, and Lenis.
 
